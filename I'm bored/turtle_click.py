@@ -1,11 +1,20 @@
 import turtle
+import random
 
-player = turtle.Turtle()
 screen = turtle.Screen()
 
+def breakLoop(x,y):
+    return True
+
 def move(x,y):
-    player.fd(10)
 
-while True:
-    screen.onscreenclick(move)
+    arrow = turtle.Turtle()
+    angle = turtle.towards(x,y)
+    arrow.setheading(angle)
+    arrow.speed(5)
+    arrow.fd(random.randint(1,300))
 
+
+
+screen.onscreenclick(move)
+turtle.done()
