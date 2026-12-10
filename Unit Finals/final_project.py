@@ -1,16 +1,16 @@
 import random
 
-scenes = {
-    castle:False,
-    treasure_room:False,
-    front_yards:False,
-    crossroads:False,
-    wasteland:False,
-    town:False,
-    cave_entrance:False,
-    blacksmith_house:False,
-    boss_lair:False
-}
+
+castle = False
+treasure_room = False
+front_yards = False
+crossroads = False
+wasteland = False
+town = False
+cave_entrance = False
+blacksmith_house = False
+boss_lair = False
+
 
 
 sword = False
@@ -18,132 +18,171 @@ bandit_knives = False
 current_room = "castle"
 
 
-def combat(monster_health, monster_damage, monster_defense):
+
+def proof_action(*args):
+
+	print("What action would you like to take?")
+
+    for x in args:
+		print(f"\n{x}")
+
+	while True:
+		try:
+			action = int(input("Please input the number of your choice here: "))
+		except:
+			print("That is not a number. Please Try Again!")
+		else:
+			if action >= 1 and action <= len(args):
+				break
+			else:
+				print("That is not one of the options. Please Try Again!")
+
+	return action
+
+
+
+
+
+def combat(monster_health, monster_damage, monster_defense, player_health, player_damage, player_defense):
 
     og_monster_health = monster_health
-    
+    monster_defense_buff = 0
+	defense_buff = 0
+
 	while True:
 		defense_buff = 0
-	    action = int(input("""what action would you like to take?
-    1. attack
-    2. drink a health potion(earn 5-12 health back)
-    3. prepare for opponent attack(add 5 defense for opponent's next turn)"""))
+	    action = proof_action("1. attack", "drink a health potion(earn 5-12 health back)", "prepare for opponent attack(add 5 defense for opponent's next turn)")
 
         if action == 1:
-            monster_health -= random.randint(1,8) + player_stats["damage"]
+            monster_health -= random.randint(1,8) + player_damage - monster_defense - monster_defense_buff
         elif action == 2:
-            player_stats["health"] += random.randint(5,12)
-			if player_stats["health"] > 30:
-				player_stats["health"] = 30
+            player_health += random.randint(5,12)
+			if player_health > 30:
+				player_health = 30
         elif action == 3:
-            defense_buff = 5
+            defense_buff += 5
 
-        if monster_health == 0
+        if monster_health <= 0:
             print("You won the battle!!!")
             return True
 
         monster_action = random.randint(1,3)
 
+		monster_defense_buff = 0
+
         if monster_action == 1:
-            player_stats["health"] -= random.randint(1,8) + monster_damage
+            player_health -= random.randint(1,8) + monster_damage - player_defense - defense_buff
         elif monster_action == 2:
             monster_health += random.randint(5,10)
             if monster_health > og_monster_health:
                 monster_health = og_monster_health
         elif monster_action == 3:
-            Add 5 to Defense_bufff
+            monster_defense_buff += 5
 
-        IF player_stats health is 0
-            RETURN false for losing
-
-
+        if player_health <= 0:
+            return False
 
 
-FUNCTION start
-	INPUT class_type from player by asking if they want to be a warrior, mage, or rogue
 
-	IF class_type is warrior
-		SET player_stats to the following - health: 30, damage: 9, defense: 5
-	IF class_type is mage
-		SET player_stats to the following - health: 30, damage: 7, defense: 6
-	IF class_type is warrior
-		SET player_stats to the following - health: 30, damage: 10, defense: 4
 
-	DISPLAY king speech to retrieve his stolen sword
-	RETURN player_stats
+def start():
+	fighter_type = int(input("""\n\n
+				what type of fighter are you?
+				1. soldier
+				2. rogue
+				3. mage
+				\n\n"""))
+
+	if fighter_type == 1:
+		player_stats ={
+			health:30, 
+			damage:9, 
+			defense:5
+		}
+	if fighter_type == 2:
+			player_stats ={
+				health:30, 
+				damage:7, 
+				defense:6
+			}
+	if fighter_type == 3:
+			player_stats ={
+				health:30, 
+				damage:10, 
+				defense:4
+			}
+
+	print("king speech to retrieve his stolen sword")
+	return player_stats
 	
 
-FUNCTION castle
-	DISPLAY the scene info
-	WHILE true
-		INPUT what action they want to take
+def castle():
+	print("the scene info")
+	while True:
+		action = proof_action("1. go to the front yards", "2. inspect the room more intently", "3. talk to the king again")
 
-	IF they want to leave
-		RETURN true for if the player has been in the room, “front yards” for the next room
-	ELSE IF they want to inspect things
-		IF they want to inspect paintings
-			RETURN true for if the player has been in the room, “treasure room” for the next 
-		ELSE 
-			DISPLAY no useful info
+		if action == 1:
+			return True, "front yards"
+		elif action == 2:
+			return True, "treasure room"
+		elif action == 3:
+			print("extra king speech, blacksmith hint")
 
 
-FUNCTION frontYards
-	DISPLAY the scene info
-	WHILE true
-	INPUT what action they want to take
-	IF they want to go to the castle
-		RETURN true for if the player has been in the room, “castle” for the next room
+def frontYards():
+	print("the scene info")
+	while True:
+		action = proof_action("1. go to the castle", "2. go to the crossroads", "3. inspect the area more intently")
 
-	ELSE IF they want to move to crossroads
-		RETURN true for if the player has been in the room, “crossroads” for the next room
-
-	ELSE IF they want to inspect things
-		DISPLAY no useful info
+		if action == 1:
+			return True, "castle"
+		elif action == 2:
+			return True, "crossroads"
+		elif action == 3:
+			print("better description")
 
 
 
+def crossroads():
+	print("the scene info")
 
-FUNCTION crossroads
-	DISPLAY the scene info
-	IF crossroads key is false
-		IF CALL combat with bandit stats is false
-			RETURN true for if the player has been in the room, “game over” for losing the battle
-		IF bandit_knives is false
-			DISPLAY dropped item
-	WHILE true
-	INPUT what action they want to take
-	IF they want to pick up the item
-		Add 5 to player_stats damage
-		DISPLAY knife stats
-	ELSE IF they want to go to front yards
-		RETURN true for if the player has been in the room, “front yards” for the next room
+	if crossroads == False:
+		if combat(25, 7, 4, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+			return True, "game over"
+		if bandit_knives == False:
+			print("bandit knives description")
 
-	ELSE IF they want to go to town
-		RETURN true for if the player has been in the room, “town” for the next room
-	ELSE IF they want to go the wasteland
-		RETURN true for if the player has been in the room, “wasteland” for the next room
-	ELSE IF they want to inspect things
-		DISPLAY no useful info
+	while True:
+		action = proof_action("1. go to the front yards", "2. go to the wasteland", "3. go to the town", "4. inspect the area more intently")
+
+		if action == 1:
+			return True, "front yards"
+		elif action == 2:
+			return True, "wasteland"
+		elif action == 3:
+			return True, "town"
+		elif action == 4:
+			print("better description")
 
 
-FUNCTION wasteland
-	DISPLAY the scene info
-	WHILE true
-	INPUT what action they want to take
-	IF they want to go to the cave entrance
-		RETURN true for if the player has been in the room, “cave entrance” for the next room
+def wasteland():
+	print("the scene info")
+	while True:
+		action = proof_action("1. go to the cave entrance", "2. go to the crossroads", "3. inspect the area more intently")
 
-	ELSE IF they want to move to crossroads
-		RETURN true for if the player has been in the room, “crossroads” for the next room
+		if action == 1:
+			return True, "cave entrance"
+		elif action == 2:
+			return True, "crossroads"
+		elif action == 3:
+			print("better description")
 
-	ELSE IF they want to inspect things
-		DISPLAY no useful info
 
-
+"""
 FUNCTION town
 	DISPLAY the scene info
 	WHILE true
-	INPUT what action they want to take
+	action = int(input("What action would you like to take?\n\t1. attack\n\t2. drink a health potion(earn 5-12 health back)\n\t3. prepare for opponent attack(add 5 defense for opponent's next turn)\n"))
 	IF they want to go to the cave entrance
 		RETURN true for if the player has been in the room, “cave entrance” for the next room
 
@@ -162,7 +201,7 @@ FUNCTION town
 FUNCTION caveEntrance
 	DISPLAY the scene info
 	WHILE true
-	INPUT what action they want to take
+	action = int(input("What action would you like to take?\n\t1. attack\n\t2. drink a health potion(earn 5-12 health back)\n\t3. prepare for opponent attack(add 5 defense for opponent's next turn)\n"))
 	IF they want to go to the boss lair
 		RETURN true for if the player has been in the room, “boss lair” for the next room
 
@@ -181,7 +220,7 @@ FUNCTION bossLair
 		CALL combat with boss stats
 		DISPLAY dropped sword
 	WHILE true
-	INPUT what action they want to take
+	action = int(input("What action would you like to take?\n\t1. attack\n\t2. drink a health potion(earn 5-12 health back)\n\t3. prepare for opponent attack(add 5 defense for opponent's next turn)\n"))
 	IF they want to go to the cave entrance
 		RETURN true for if the player has been in the room, “cave entrance” for the next room
 
@@ -200,7 +239,7 @@ FUNCTION treasureRoom
 	DISPLAY the scene info
 	INPUT what stat they want to buff for making it to the treasure room
 	WHILE true
-	INPUT what action they want to take
+	action = int(input("What action would you like to take?\n\t1. attack\n\t2. drink a health potion(earn 5-12 health back)\n\t3. prepare for opponent attack(add 5 defense for opponent's next turn)\n"))
 	IF they want to go to the castle
 		RETURN true for if the player has been in the room, “castle” for the next room
 
@@ -213,7 +252,7 @@ FUNCTION treasureRoom
 FUNCTION blacksmithHouse
 	DISPLAY the scene info
 	WHILE true
-	INPUT what action they want to take
+	action = int(input("What action would you like to take?\n\t1. attack\n\t2. drink a health potion(earn 5-12 health back)\n\t3. prepare for opponent attack(add 5 defense for opponent's next turn)\n"))
 	IF they want to go to the boss lair
 		RETURN true for if the player has been in the room, “boss lair” for the next room
 
@@ -263,3 +302,5 @@ WHILE true
 INPUT if they want to play again
 IF no
 	BREAK the loop
+
+"""
