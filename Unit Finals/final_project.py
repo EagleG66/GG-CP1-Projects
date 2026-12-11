@@ -42,75 +42,88 @@ def proof_action(*args):
 
 def combat(monster_health, monster_damage, monster_defense, player_health, player_damage, player_defense):
 
-    og_monster_health = monster_health
-    monster_defense_buff = 0
-    defense_buff = 0
+	og_monster_health = monster_health
+	monster_defense_buff = 0
+	defense_buff = 0
 
-    while True:
-        defense_buff = 0
-        action = proof_action("1. attack", "2. drink a health potion(earn 5-12 health back)", "3. prepare for opponent attack(add 5 defense for opponent's next turn)")
+	while True:
+		defense_buff = 0
+		action = proof_action("1. attack", "2. drink a health potion(earn 5-12 health back)", "3. prepare for opponent attack(add 5 defense for opponent's next turn)")
 
-        if action == 1:
-            monster_health -= random.randint(1, 8) + player_damage - monster_defense - monster_defense_buff
-        elif action == 2:
-            player_health += random.randint(5, 12)
-            if player_health > 30:
-                player_health = 30
-        elif action == 3:
-            defense_buff += 5
+		if action == 1:
+			monster_health -= random.randint(1, 8) + player_damage - monster_defense - monster_defense_buff
+		elif action == 2:
+			player_health += random.randint(5, 12)
+			if player_health > 30:
+				player_health = 30
+		elif action == 3:
+			defense_buff += 5
 
-        if monster_health <= 0:
-            print("\nYour final strike lands true! Your enemy collapses to the ground. You won the battle!!!\n")
-            return True
+		if monster_health <= 0:
+			print("\nYour final strike lands true! Your enemy collapses to the ground. You won the battle!!!\n")
+			return True
 
-        monster_action = random.randint(1, 3)
+		print(f"Your health: {player_health}\nMonster Health: {monster_health}")
 
-        monster_defense_buff = 0
+		monster_action = random.randint(1, 3)
 
-        if monster_action == 1:
-            player_health -= random.randint(1, 8) + monster_damage - player_defense - defense_buff
-        elif monster_action == 2:
-            monster_health += random.randint(5, 10)
-            if monster_health > og_monster_health:
-                monster_health = og_monster_health
-        elif monster_action == 3:
-            monster_defense_buff += 5
+		monster_defense_buff = 0
 
-        if player_health <= 0:
-            return False
+		if monster_action == 1:
+			player_health -= random.randint(1, 8) + monster_damage - player_defense - defense_buff
+		elif monster_action == 2:
+			monster_health += random.randint(5, 10)
+			if monster_health > og_monster_health:
+				monster_health = og_monster_health
+		elif monster_action == 3:
+			monster_defense_buff += 5
+
+		if player_health <= 0:
+			return False
+
+		print(f"Your health: {player_health}\nMonster Health: {monster_health}")
 
 
 def start():
-    fighter_type = int(input("""
-what type of fighter are you?
+
+	while True:
+		try:
+			fighter_type = int(input("""what type of fighter are you?
 	1. warrior
 	2. rogue
 	3. mage
+	"""))
+		except:
+			print("Please Input A Nmuber")
+		else:
+			if fighter_type >= 1 and fighter_type >= 3:
+				break
+			else:
+				print("That is not one of the options. Please Try Again")
 
-"""))
-    print("\033[H\033[J", end="")
+	print("\033[H\033[J", end="")
 
-    if fighter_type == 1:
-        player_stats = {
-            "health": 30,
-            "damage": 9,
-            "defense": 5
-        }
-    if fighter_type == 2:
-        player_stats = {
-            "health": 30,
-            "damage": 7,
-            "defense": 6
-        }
-    if fighter_type == 3:
-        player_stats = {
-            "health": 30,
-            "damage": 10,
-            "defense": 4
-        }
+	if fighter_type == 1:
+		player_stats = {
+			"health": 30,
+			"damage": 9,
+			"defense": 5
+		}
+	if fighter_type == 2:
+		player_stats = {
+			"health": 30,
+			"damage": 7,
+			"defense": 6
+		}
+	if fighter_type == 3:
+		player_stats = {
+			"health": 30,
+			"damage": 10,
+			"defense": 4
+		}
 
-    print("You kneel before the golden throne as the King paces anxiously across the marble floor. 'A cunning thief has breached our vaults and stolen my ancestral sword!' he declares. 'Its blade holds an ancient, terrible power—if left in the wrong hands, it will doom us all. Track the thief across the realm and return the sword to me!'\n")
-    return player_stats
+	print("You kneel before the golden throne as the King paces anxiously across the marble floor. 'A cunning thief has breached our vaults and stolen my ancestral sword!' he declares. 'Its blade holds an ancient, terrible power—if left in the wrong hands, it will doom us all. Track the thief across the realm and return the sword to me!'\n")
+	return player_stats
 
 
 def Castle(king_note):
@@ -144,6 +157,7 @@ def crossRoads(crossroads, bandit_knives, player_stats):
     print("You arrive at a dusty crossroads where four worn dirt paths meet beneath a creaking wooden signpost. Tall grass sways on either side of the road, offering plenty of hiding spots for an ambush.\n")
 
     if crossroads == False:
+        print("Suddenly, A bandit jumps out from the overgrowth, eyeing you as he waits for your first move.")
         if combat(25, 7, 4, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             return True, "game over", bandit_knives, player_stats
     if bandit_knives == False:
@@ -252,76 +266,95 @@ def blacksmithHouse(king_note):
 
 
 def bossLair(boss_lair, sword, player_stats):
-    print("You enter a massive underground chamber lit by blazing braziers. Pillars of rough stone rise into the shadows, and at the far end of the cavern stands the master thief, gripping the King's stolen blade.\n")
+	print("You enter a massive underground chamber lit by blazing braziers. Pillars of rough stone rise into the shadows.\n")
 
-    if boss_lair == False:
-        if combat(35, 10, 5, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
-            return True, "game over", sword, player_stats
-    if sword == False:
-        print("Resting on the stone floor beside the fallen boss is the King's legendary sword—a magnificent blade etched with glowing runes that pulse with an eerie, tempting energy.\n")
+	if boss_lair == False:
+		print("At the far end of the cavern stands the master thief, gripping the King's stolen blade.")
+		if combat(35, 10, 5, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+			return True, "game over", sword, player_stats
+	if sword == False:
+		print("Resting on the stone floor beside the fallen boss is the King's legendary sword—a magnificent blade etched with glowing runes that pulse with an eerie, tempting energy.\n")
+		if input("type anything if you would like to pick up the sword: "):
+			print("\033[H\033[J", end="")
+			print("As your fingers close around the hilt, a surge of immense power rushes through your veins—followed by a cold, dark whisper in the back of your mind. The sword is undeniably powerful, yet deeply corrupt.\n")
+			sword = True
+			player_stats["damage"] += 20
+			player_stats["defense"] += 20
+			player_stats["health"] += 20
+		else:
+			print("\033[H\033[J", end="")
 
-    if input("type anything if you would like to pick up the sword: "):
-        print("\033[H\033[J", end="")
-        print("As your fingers close around the hilt, a surge of immense power rushes through your veins—followed by a cold, dark whisper in the back of your mind. The sword is undeniably powerful, yet deeply corrupt.\n")
-        sword = True
-        player_stats["damage"] += 20
-        player_stats["defense"] += 20
-        player_stats["health"] += 20
-    else:
-        print("\033[H\033[J", end="")
+	while True:
+		action = proof_action("1. go to the blacksmith house", "2. go to the cave entrance", "3. inspect the area more intently")
 
-    while True:
-        action = proof_action("1. go to the blacksmith house", "2. go to the cave entrance", "3. inspect the area more intently")
+		if action == 1:
+			return True, "front yards", sword, player_stats
+		elif action == 2:
+			return True, "wasteland", sword, player_stats
+		elif action == 3:
+			print("You search the thief's lair and find discarded maps of the castle vaults and a hidden back tunnel leading out of the cavern.\n")
 
-        if action == 1:
-            return True, "front yards", sword, player_stats
-        elif action == 2:
-            return True, "wasteland", sword, player_stats
-        elif action == 3:
-            print("You search the thief's lair and find discarded maps of the castle vaults and a hidden back tunnel leading out of the cavern.\n")
 
+print("\033[H\033[J", end="")
 
 while True:
-    player_stats = start()
 
-    while True:
+	castle = False
+	treasure_room = False
+	front_yards = False
+	crossroads = False
+	wasteland = False
+	town = False
+	cave_entrance = False
+	blacksmith_house = False
+	boss_lair = False
 
-        if current_room == "castle":
-            castle, current_room, king_note = Castle(king_note)
 
-        elif current_room == "treasure room":
-            treasure_room, current_room, player_stats = treasureRoom(player_stats)
+	sword = False
+	bandit_knives = False
+	current_room = "castle"
+	king_note = False
+	
+	player_stats = start()
 
-        elif current_room == "front yards":
-            front_yards, current_room = frontYards()
+	while True:
 
-        elif current_room == "crossroads":
-            crossroads, current_room, bandit_knives, player_stats = crossRoads(crossroads, bandit_knives, player_stats)
+		if current_room == "castle":
+			castle, current_room, king_note = Castle(king_note)
 
-        elif current_room == "town":
-            town, current_room = Town()
+		elif current_room == "treasure room":
+			treasure_room, current_room, player_stats = treasureRoom(player_stats)
 
-        elif current_room == "wasteland":
-            wasteland, current_room = Wasteland()
+		elif current_room == "front yards":
+			front_yards, current_room = frontYards()
 
-        elif current_room == "cave entrance":
-            cave_entrance, current_room = caveEntrance()
+		elif current_room == "crossroads":
+			crossroads, current_room, bandit_knives, player_stats = crossRoads(crossroads, bandit_knives, player_stats)
 
-        elif current_room == "boss lair":
-            boss_lair, current_room, sword, player_stats = bossLair(boss_lair, sword, player_stats)
+		elif current_room == "town":
+			town, current_room = Town()
 
-        elif current_room == "blacksmith house":
-            blacksmith_house, current_room = blacksmithHouse(king_note)
+		elif current_room == "wasteland":
+			wasteland, current_room = Wasteland()
 
-        elif current_room == "game over":
-            print("\nDarkness closes in as your quest comes to an end. You Failed!!!\n")
-            break
+		elif current_room == "cave entrance":
+			cave_entrance, current_room = caveEntrance()
 
-    if input("\nType something if you would like to play again: ") == "":
-        print("\033[H\033[J", end="")
-        break
-    else:
-        print("\033[H\033[J", end="")
+		elif current_room == "boss lair":
+			boss_lair, current_room, sword, player_stats = bossLair(boss_lair, sword, player_stats)
+
+		elif current_room == "blacksmith house":
+			blacksmith_house, current_room = blacksmithHouse(king_note)
+
+		elif current_room == "game over":
+			print("\nDarkness closes in as your quest comes to an end. You Failed!!!\n")
+			break
+
+	if input("\nType something if you would like to play again: ") == "":
+		print("\033[H\033[J", end="")
+		break
+	else:
+		print("\033[H\033[J", end="")
 
 print("Thanks For Playing!!!\n")
 print("Made By Glenn Gudmunson")
