@@ -80,19 +80,19 @@ def combat(monster_health, monster_damage, monster_defense, player_health, playe
 
         print(f"Your health: {player_health}\nMonster Health: {monster_health}")
 
-        monster_action = random.randint(1, 4)
+        monster_action = random.randint(1, 6)
 
         monster_defense_buff = 0
 
-        if monster_action == 1 or monster_action == 2:
+        if monster_action == 1 or monster_action == 2 or monster_action == 3:
             player_health -= random.randint(1, 8) + monster_damage - player_defense - defense_buff
             print("Your opponent chooses to strike!")
-        elif monster_action == 3:
+        elif monster_action == 4:
             monster_health += random.randint(5, 10)
             if monster_health > og_monster_health:
                 monster_health = og_monster_health
             print("Your opponent decides to drink a health potion!")
-        elif monster_action == 4:
+        elif monster_action == 5 or monster_action == 6:
             monster_defense_buff += 5
             print("Your opponent chooses to prepare for your next attack!")
 
@@ -244,6 +244,7 @@ def Town():
             return True, "blacksmith house"
         elif action == 4:
             print("While ducking into the town's public bathrooms to wash the road dust off your face, you notice a loose stone wall behind the washbasins—it slides open to reveal a hidden underground passage leading straight back to the castle's treasure room!\n")
+            return True, "treasure room"
 
 
 def caveEntrance():
@@ -264,9 +265,9 @@ def caveEntrance():
 def treasureRoom(player_stats, treasure_room):
     print("You slip into the castle's hidden treasure room, where stacks of gold coins, glittering jewels, and ancient artifacts gleam in the torchlight. Three enchanted pedestals stand in the center of the vault, humming with protective magic.\n")
     if treasure_room == False:
-        buff = proof_action("1. Use the first pedestal to add 5 points to your health", "2. Use the second pedestal to add 5 points to your damage", "3. Use the third pedestal to add 5 points to your defense")
+        buff = proof_action("1. Use the first pedestal to add 10 points to your health", "2. Use the second pedestal to add 5 points to your damage", "3. Use the third pedestal to add 5 points to your defense")
         if buff == 1:
-            player_stats["health"] += 5
+            player_stats["health"] += 10
         elif buff == 2:
             player_stats["damage"] += 5
         elif buff == 3:
@@ -286,17 +287,17 @@ def treasureRoom(player_stats, treasure_room):
 def blacksmithHouse(king_note, player_stats, blacksmith_house):
     if king_note == False and blacksmith_house == False:
         print("You push open the heavy door to the blacksmith's workshop. The burly blacksmith glares up from his glowing anvil, furious that an unannounced stranger barged into his home. Before you can explain, he begins to fight you with his massive hammer, catching you off guard.\n")
-        if combat(30, 20, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+        if combat(30, 14, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             print("Your opponent deals a final blow and you fall to the ground")
             return True, "game over", player_stats
     elif sword and blacksmith_house == False:
         print("You push open the heavy door to the blacksmith's workshop. The burly blacksmith glares up from his glowing anvil, furious that an unannounced stranger barged into his home. He notices the large sword you carry on your back and immediately recognizes it. He instantly jumps over his table, surprising you with his agility, and begins to fight you\n")
-        if combat(31, 21, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+        if combat(31, 15, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             print("Your opponent deals a final blow and you fall to the ground")
             return True, "game over", player_stats
-    else:
+    elif blacksmith_house == False:
         print("You step into the heat of the blacksmith's workshop, where rows of gleaming blades hang along the soot-stained walls and sparks dance over a roaring forge. Seeing the King's sign of approval, the blacksmith gives you a gruff nod, as he rewards you with a new weapon. You just gained 5 damage!\n")
-
+        player_stats["damage"] += 5
     while True:
         action = proof_action("1. go to the boss lair", "2. go to town", "3. inspect the area more intently")
 
@@ -312,7 +313,7 @@ def bossLair(boss_lair, sword, player_stats):
 
     if boss_lair == False:
         print("At the far end of the cavern stands the master thief, gripping the King's stolen blade.")
-        if combat(50, 16, 7, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+        if combat(40, 16, 7, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             print("The theif deals a final blow and you fall to the ground")
             return True, "game over", sword, player_stats
     if sword == False:
