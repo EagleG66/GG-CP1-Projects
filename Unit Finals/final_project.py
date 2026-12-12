@@ -1,6 +1,7 @@
 # GLENN GUDMUNSON final project
 
 import random
+import time
 
 
 castle = False
@@ -25,7 +26,18 @@ corruption_phrases = ["You feel the blade's dark pull tugging at your mind witho
 
 def proof_action(*args):
 
-    print("\nWhat action would you like to take?")
+    if sword:
+        text_list = list(x)
+        for i in range(corrupt):
+            random_char = random.randint(32, 126)
+            random_index = random.randint(0, len(text_list)-1)
+            text_list[random_index] = chr(random_char)
+        print(f'\n{"".join(text_list)}')
+        time.sleep(random.random()/3)
+    else:
+        print(f"\n{x}")
+
+    question = "What action would you like to take?"
 
     for x in args:
         if sword:
@@ -35,6 +47,7 @@ def proof_action(*args):
                 random_index = random.randint(0, len(text_list)-1)
                 text_list[random_index] = chr(random_char)
             print(f'\n{"".join(text_list)}')
+            time.sleep(random.random()/3)
         else:
             print(f"\n{x}")
 
@@ -63,12 +76,12 @@ def combat(monster_health, monster_damage, monster_defense, player_health, playe
 
     while True:
         defense_buff = 0
-        action = proof_action("1. attack", "2. drink a health potion(earn 5-12 health back)", "3. prepare for opponent attack(add 5 defense for opponent's next turn)")
+        action = proof_action("1. attack", "2. drink a health potion(earn 8-13 health back)", "3. prepare for opponent attack(add 5 defense for opponent's next turn)")
 
         if action == 1:
             monster_health -= random.randint(1, 8) + player_damage - monster_defense - monster_defense_buff
         elif action == 2:
-            player_health += random.randint(5, 12)
+            player_health += random.randint(8, 13)
             if player_health > og_player_health:
                 player_health = 30
         elif action == 3:
@@ -78,7 +91,10 @@ def combat(monster_health, monster_damage, monster_defense, player_health, playe
             print("\nYour final strike lands true! Your enemy collapses to the ground. You won the battle!!!\n")
             return True
 
+
         print(f"Your health: {player_health}\nMonster Health: {monster_health}")
+
+        time.sleep(random.random()+1)
 
         monster_action = random.randint(1, 6)
 
@@ -100,6 +116,8 @@ def combat(monster_health, monster_damage, monster_defense, player_health, playe
             return False
 
         print(f"Your health: {player_health}\nMonster Health: {monster_health}")
+
+        time.sleep(random.random()+1)
 
 
 def start():
@@ -124,19 +142,19 @@ def start():
     if fighter_type == 1:
         player_stats = {
             "health": 30,
-            "damage": 9,
+            "damage": 5,
             "defense": 5
         }
     if fighter_type == 2:
         player_stats = {
             "health": 30,
-            "damage": 7,
+            "damage": 4,
             "defense": 6
         }
     if fighter_type == 3:
         player_stats = {
             "health": 30,
-            "damage": 10,
+            "damage": 5,
             "defense": 4
         }
 
@@ -191,7 +209,7 @@ def crossRoads(crossroads, bandit_knives, player_stats):
 
     if crossroads == False:
         print("Suddenly, A bandit jumps out from the overgrowth, eyeing you as he waits for your first move.")
-        if combat(25, 7, 4, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+        if combat(25, 4, 4, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             print("the bandit deals its final blow and you fall to the ground")
             return True, "game over", bandit_knives, player_stats
     if bandit_knives == False:
@@ -287,12 +305,12 @@ def treasureRoom(player_stats, treasure_room):
 def blacksmithHouse(king_note, player_stats, blacksmith_house):
     if king_note == False and blacksmith_house == False:
         print("You push open the heavy door to the blacksmith's workshop. The burly blacksmith glares up from his glowing anvil, furious that an unannounced stranger barged into his home. Before you can explain, he begins to fight you with his massive hammer, catching you off guard.\n")
-        if combat(30, 14, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+        if combat(30, 7, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             print("Your opponent deals a final blow and you fall to the ground")
             return True, "game over", player_stats
     elif sword and blacksmith_house == False:
         print("You push open the heavy door to the blacksmith's workshop. The burly blacksmith glares up from his glowing anvil, furious that an unannounced stranger barged into his home. He notices the large sword you carry on your back and immediately recognizes it. He instantly jumps over his table, surprising you with his agility, and begins to fight you\n")
-        if combat(31, 15, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+        if combat(31, 8, 9, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             print("Your opponent deals a final blow and you fall to the ground")
             return True, "game over", player_stats
     elif blacksmith_house == False:
@@ -313,7 +331,7 @@ def bossLair(boss_lair, sword, player_stats):
 
     if boss_lair == False:
         print("At the far end of the cavern stands the master thief, gripping the King's stolen blade.")
-        if combat(40, 16, 7, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
+        if combat(40, 8, 7, player_stats["health"], player_stats["damage"], player_stats["defense"]) == False:
             print("The theif deals a final blow and you fall to the ground")
             return True, "game over", sword, player_stats
     if sword == False:
@@ -398,11 +416,11 @@ while True:
 
         if sword:
             print(random.choice(corruption_phrases))
-            corrupt += 1
+            corrupt += 2
         else:
             corrupt = 0
 
-        if corrupt >= 10:
+        if corrupt >= 20:
             print("The weapon corrupted you too much and you died.")
 
     if input("\nType something if you would like to play again: ") == "":
